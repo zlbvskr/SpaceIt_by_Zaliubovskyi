@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (c) 2026 Roman Zaliubovskyi
+
+Checks: '-*,bugprone-*,performance-*,readability-function-size,readability-function-cognitive-complexity'
+CheckOptions:
+  readability-function-size.LineThreshold: 50
+  readability-function-cognitive-complexity.Threshold: 20

@@ -1,0 +1,66 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": { "major": 3, "minor": 22, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": { "BUILD_TESTING": "ON" }
+    },
+    {
+      "name": "windows-ci",
+      "inherits": "base",
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows" },
+      "architecture": "x64",
+      "cacheVariables": {
+        "CMAKE_MSVC_DEBUG_INFORMATION_FORMAT": "$<$<CONFIG:Debug,RelWithDebInfo>:Embedded>"
+      }
+    },
+    {
+      "name": "windows-x64",
+      "inherits": "windows-ci",
+      "generator": "Visual Studio 18 2026"
+    },
+    {
+      "name": "dsp-only",
+      "inherits": "windows-x64",
+      "cacheVariables": { "SPACEIT_BUILD_PLUGIN": "OFF" }
+    },
+    {
+      "name": "ninja-release",
+      "inherits": "base",
+      "hidden": true,
+      "generator": "Ninja",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" }
+    },
+    {
+      "name": "macos",
+      "inherits": "ninja-release",
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Darwin" }
+    },
+    {
+      "name": "linux",
+      "inherits": "ninja-release",
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Linux" }
+    }
+  ],
+  "buildPresets": [
+    { "name": "windows-release", "configurePreset": "windows-x64", "configuration": "Release" },
+    { "name": "windows-debug", "configurePreset": "windows-x64", "configuration": "Debug" },
+    { "name": "windows-ci-release", "configurePreset": "windows-ci", "configuration": "Release" },
+    { "name": "macos-release", "configurePreset": "macos" },
+    { "name": "linux-release", "configurePreset": "linux" },
+    { "name": "dsp-release", "configurePreset": "dsp-only", "configuration": "Release" },
+    { "name": "dsp-debug", "configurePreset": "dsp-only", "configuration": "Debug" }
+  ],
+  "testPresets": [
+    { "name": "windows-release", "configurePreset": "windows-x64", "configuration": "Release" },
+    { "name": "windows-debug", "configurePreset": "windows-x64", "configuration": "Debug" },
+    { "name": "windows-ci-release", "configurePreset": "windows-ci", "configuration": "Release" },
+    { "name": "macos-release", "configurePreset": "macos" },
+    { "name": "linux-release", "configurePreset": "linux" },
+    { "name": "dsp-release", "configurePreset": "dsp-only", "configuration": "Release" },
+    { "name": "dsp-debug", "configurePreset": "dsp-only", "configuration": "Debug" }
+  ]
+}

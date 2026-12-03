@@ -1,0 +1,119 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (c) 2026 Roman Zaliubovskyi
+
+name: Build and validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    name: Release / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            configure: windows-ci
+            release: windows-ci-release
+            validator: pluginval_Windows.zip
+          - os: macos-latest
+            configure: macos
+            release: macos-release
+            validator: pluginval_macOS.zip
+          - os: ubuntu-latest
+            configure: linux
+            release: linux-release
+            validator: pluginval_Linux.zip
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Install Linux development dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build libasound2-dev libjack-jackd2-dev \
+            libfreetype-dev libfontconfig1-dev libx11-dev libxcomposite-dev libxcursor-dev \
+            libxext-dev libxinerama-dev libxrandr-dev libxrender-dev libxi-dev \
+            libcurl4-openssl-dev libgl1-mesa-dev xvfb xauth
+
+      - name: Get pluginval 1.0.4
+        shell: bash
+        env:
+          VALIDATOR_ARCHIVE: ${{ matrix.validator }}
+        run: |
+          set -euo pipefail
+          scratch="$RUNNER_TEMP"
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            scratch=$(cygpath -u "$scratch")
+          fi
+          curl --fail --location --retry 3 \
+            "https://github.com/Tracktion/pluginval/releases/download/v1.0.4/$VALIDATOR_ARCHIVE" \
+            --output "$scratch/pluginval.zip"
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            echo "c08e61ce3b96db41636f8ec7e76f4c7e2c13ebdac7fa1b5a1f52b4f32ec715ab  $scratch/pluginval.zip" | sha256sum --check
+          fi
+          cmake -E make_directory "$scratch/pluginval"
+          (cd "$scratch/pluginval" && cmake -E tar xf "$scratch/pluginval.zip")
+
+      - name: Configure
+        shell: bash
+        env:
+          CONFIGURE_PRESET: ${{ matrix.configure }}
+        run: |
+          set -euo pipefail
+          options=()
+          if [[ "$RUNNER_OS" == macOS ]]; then
+            validator=$(find "$RUNNER_TEMP/pluginval" -type f -path '*/Contents/MacOS/pluginval' -print -quit)
+            archs=$(lipo -archs "$validator")
+            arch=$(uname -m)
+            if [[ " $archs " != *" $arch "* ]]; then
+              arch=x86_64
+            fi
+            options+=("-DCMAKE_OSX_ARCHITECTURES=$arch")
+          fi
+          cmake --preset "$CONFIGURE_PRESET" "${options[@]}"
+
+      - name: Build Release
+        env:
+          RELEASE_PRESET: ${{ matrix.release }}
+        shell: bash
+        run: cmake --build --preset "$RELEASE_PRESET" --parallel 4
+
+      - name: Test and validate the VST3 bundle
+        shell: bash
+        env:
+          CONFIGURE_PRESET: ${{ matrix.configure }}
+          RELEASE_PRESET: ${{ matrix.release }}
+        run: |
+          set -euo pipefail
+          bundle="$PWD/build/$CONFIGURE_PRESET/SpaceIt_artefacts/Release/VST3/SpaceIt by Zaliubovskyi.vst3"
+          test -d "$bundle"
+          runner=(env)
+          case "$RUNNER_OS" in
+            Windows)
+              scratch=$(cygpath -u "$RUNNER_TEMP")
+              validator=$(find "$scratch/pluginval" -type f -name pluginval.exe -print -quit)
+              bundle=$(cygpath -w "$bundle")
+              ;;
+            macOS)
+              validator=$(find "$RUNNER_TEMP/pluginval" -type f -path '*/Contents/MacOS/pluginval' -print -quit)
+              ;;
+            Linux)
+              validator=$(find "$RUNNER_TEMP/pluginval" -type f -name pluginval -print -quit)
+              runner=(xvfb-run -a)
+              ;;
+          esac
+          test -f "$validator"
+          chmod +x "$validator"
+          "${runner[@]}" ctest --preset "$RELEASE_PRESET" --output-on-failure
+          "${runner[@]}" "$validator" --strictness-level 5 --validate "$bundle"

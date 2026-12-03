@@ -1,0 +1,707 @@
+{
+  "parts": [
+    {
+      "name": "cabinet",
+      "file": "cabinet.webp",
+      "source": "cabinet-03.png",
+      "source_sha256": "2b544673cd0ca15a3eb7ff6b4040761db405e7ee6151fadd38ebf4a661d62298",
+      "source_crop": [
+        12,
+        6,
+        1660,
+        933
+      ],
+      "size": [
+        1920,
+        1080
+      ],
+      "mask": "opaque",
+      "anchors": {
+        "glass_key": {
+          "source_box": [
+            160,
+            166,
+            614,
+            363
+          ],
+          "output_box": [
+            173.078,
+            182.765,
+            673.433,
+            412.149
+          ]
+        },
+        "glass_main": {
+          "source_box": [
+            1058,
+            166,
+            1512,
+            363
+          ],
+          "output_box": [
+            1246.567,
+            182.765,
+            1747.572,
+            412.149
+          ]
+        }
+      },
+      "review_crops": [
+        {
+          "name": "Rosewood and rail",
+          "box": [
+            0,
+            0,
+            256,
+            256
+          ]
+        },
+        {
+          "name": "Left glass and bevel",
+          "box": [
+            148,
+            142,
+            404,
+            398
+          ]
+        },
+        {
+          "name": "Right glass and bevel",
+          "box": [
+            1188,
+            142,
+            1444,
+            398
+          ]
+        },
+        {
+          "name": "Brushed platinum",
+          "box": [
+            809,
+            540,
+            1065,
+            796
+          ]
+        }
+      ],
+      "decoded_bytes_argb": 8294400,
+      "cabinet_screw_patches": {
+        "radius": 23,
+        "feather": 7,
+        "locations": [
+          {
+            "centre": [
+              139,
+              85
+            ],
+            "donor_offset": [
+              58,
+              0
+            ]
+          },
+          {
+            "centre": [
+              1533,
+              85
+            ],
+            "donor_offset": [
+              -58,
+              0
+            ]
+          },
+          {
+            "centre": [
+              139,
+              848
+            ],
+            "donor_offset": [
+              58,
+              0
+            ]
+          },
+          {
+            "centre": [
+              1532,
+              848
+            ],
+            "donor_offset": [
+              -58,
+              0
+            ]
+          }
+        ]
+      },
+      "cabinet_polish": {
+        "rails": {
+          "top_inset": 29,
+          "bottom_inset": 23,
+          "padding_gain": [
+            0.42,
+            0.56
+          ],
+          "bottom_reflection": {
+            "soften": 0.57,
+            "peak_reduction": 12
+          }
+        },
+        "apertures": {
+          "corner_scale": 0.65,
+          "panes": [
+            [
+              [
+                140,
+                156,
+                733,
+                448
+              ],
+              [
+                152,
+                163,
+                694,
+                433
+              ],
+              [
+                172.427,
+                186.408,
+                701.359,
+                415.922
+              ]
+            ],
+            [
+              [
+                1187,
+                156,
+                1779,
+                448
+              ],
+              [
+                1226,
+                163,
+                1768,
+                433
+              ],
+              [
+                1218.641,
+                186.408,
+                1747.573,
+                415.922
+              ]
+            ]
+          ],
+          "finish": {
+            "warmth": [
+              8,
+              3,
+              -3
+            ],
+            "lower_highlight": [
+              14,
+              7,
+              0
+            ]
+          }
+        },
+        "steel": {
+          "contrast": 0.37,
+          "target_body": 204,
+          "target_footer": 195,
+          "right_lift": 4,
+          "grain_gain": 0.57,
+          "warmth": [
+            2.5,
+            -0.7,
+            -0.4
+          ],
+          "left_detail": 0.75,
+          "right_lift_trim": 1.9
+        },
+        "wood": {
+          "gains": [
+            0.54,
+            0.82,
+            0.6
+          ],
+          "highlight_gain": 0.63,
+          "grain_gain": 0.38,
+          "soften": 1.3,
+          "specular_gain": 0.48
+        }
+      },
+      "encoding": "lossy",
+      "quality": 98,
+      "banding": [
+        {
+          "source_longest_flat_run": 23,
+          "decoded_longest_flat_run": 24,
+          "luma_rmse": 1.09209,
+          "pass": true
+        },
+        {
+          "source_longest_flat_run": 28,
+          "decoded_longest_flat_run": 28,
+          "luma_rmse": 1.11025,
+          "pass": true
+        },
+        {
+          "source_longest_flat_run": 17,
+          "decoded_longest_flat_run": 17,
+          "luma_rmse": 1.20387,
+          "pass": true
+        }
+      ],
+      "glass_dither": {
+        "seed": 1101,
+        "feather": 20,
+        "rectangles": [
+          [
+            175,
+            185,
+            671,
+            410
+          ],
+          [
+            1249,
+            185,
+            1746,
+            410
+          ],
+          [
+            725,
+            443,
+            1115,
+            573
+          ]
+        ],
+        "binary": true
+      },
+      "sha256": "cc15840e783f85619d0dfec86d06334d7eeabbf39ae493f6fccfbd43e615f965"
+    },
+    {
+      "name": "knob_hero",
+      "file": "knob_hero.webp",
+      "source": "knob-03.png",
+      "source_sha256": "e4ee29b9f9880f26f3635a83bd06b53935fec1abc8ed5285868aae8e5566e5c5",
+      "source_crop": [
+        12,
+        10,
+        1012,
+        1010
+      ],
+      "size": [
+        288,
+        288
+      ],
+      "mask": "circle",
+      "anchors": {
+        "centre": [
+          0.5,
+          0.5
+        ]
+      },
+      "review_crops": [],
+      "decoded_bytes_argb": 331776,
+      "sprite_polish": {
+        "midtone": -14,
+        "warmth": [
+          1,
+          0,
+          -1
+        ],
+        "sharpen": 0.35
+      },
+      "encoding": "lossless",
+      "alpha_bbox": [
+        7,
+        7,
+        281,
+        281
+      ],
+      "sha256": "bb9bc184fee4bfd95548c1fc0af49eb63275f015b1139669f3362a49d494a65d"
+    },
+    {
+      "name": "knob_standard",
+      "file": "knob_standard.webp",
+      "source": "knob-03.png",
+      "source_sha256": "e4ee29b9f9880f26f3635a83bd06b53935fec1abc8ed5285868aae8e5566e5c5",
+      "source_crop": [
+        12,
+        10,
+        1012,
+        1010
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "mask": "circle",
+      "anchors": {
+        "centre": [
+          0.5,
+          0.5
+        ]
+      },
+      "review_crops": [],
+      "decoded_bytes_argb": 65536,
+      "sprite_polish": {
+        "midtone": -14,
+        "warmth": [
+          1,
+          0,
+          -1
+        ],
+        "sharpen": 0.5
+      },
+      "encoding": "lossless",
+      "alpha_bbox": [
+        2,
+        2,
+        126,
+        126
+      ],
+      "sha256": "a859c61ca5f1985ed603750393d0849f87590dd2729de564c3bbc4a7b045c6e3"
+    },
+    {
+      "name": "knob_mini",
+      "file": "knob_mini.webp",
+      "source": "knob-03.png",
+      "source_sha256": "e4ee29b9f9880f26f3635a83bd06b53935fec1abc8ed5285868aae8e5566e5c5",
+      "source_crop": [
+        12,
+        10,
+        1012,
+        1010
+      ],
+      "size": [
+        96,
+        96
+      ],
+      "mask": "circle",
+      "anchors": {
+        "centre": [
+          0.5,
+          0.5
+        ]
+      },
+      "review_crops": [],
+      "decoded_bytes_argb": 36864,
+      "sprite_polish": {
+        "midtone": -14,
+        "warmth": [
+          1,
+          0,
+          -1
+        ],
+        "sharpen": 0.25
+      },
+      "encoding": "lossless",
+      "alpha_bbox": [
+        1,
+        1,
+        95,
+        95
+      ],
+      "sha256": "e670ad6e80fb901079a142272ce296c597843fea7fe36f9fb8a36d40a19967c1"
+    },
+    {
+      "name": "toggle_up",
+      "file": "toggle_up.webp",
+      "source": "toggle-up-01.png",
+      "source_sha256": "424cfe662691d6003b1ef097bff9e6d2b5e0f99aeb21f4913dc4c92a3592ed6f",
+      "source_crop": [
+        287,
+        166,
+        959,
+        1117
+      ],
+      "size": [
+        108,
+        153
+      ],
+      "mask": "magenta",
+      "anchors": {
+        "pivot": [
+          0.5029761904761905,
+          0.5415352260778128
+        ]
+      },
+      "review_crops": [],
+      "decoded_bytes_argb": 66096,
+      "sprite_polish": {
+        "midtone": -28,
+        "warmth": [
+          4,
+          1,
+          -2
+        ],
+        "sharpen": 0.18
+      },
+      "encoding": "lossless",
+      "alpha_bbox": [
+        2,
+        3,
+        106,
+        135
+      ],
+      "sha256": "f5384cf66b7f1cbb1c6be137ee1ef90175336f6428235b9eb34ab4319d5bbc95"
+    },
+    {
+      "name": "toggle_down",
+      "file": "toggle_down.webp",
+      "source": "toggle-down-01.png",
+      "source_sha256": "f1459a4d30ffdd6ba36a3438e34bcd249660e111d2a94506ab0e0e576e75372e",
+      "source_crop": [
+        287,
+        166,
+        959,
+        1117
+      ],
+      "size": [
+        108,
+        153
+      ],
+      "mask": "magenta",
+      "anchors": {
+        "pivot": [
+          0.5029761904761905,
+          0.5415352260778128
+        ]
+      },
+      "review_crops": [],
+      "decoded_bytes_argb": 66096,
+      "sprite_polish": {
+        "midtone": -28,
+        "warmth": [
+          4,
+          1,
+          -2
+        ],
+        "sharpen": 0.18
+      },
+      "encoding": "lossless",
+      "alpha_bbox": [
+        2,
+        31,
+        106,
+        150
+      ],
+      "sha256": "2090987d49361580a3f9c934eadf434a5578928cd22105909a86cf22f9945592"
+    },
+    {
+      "name": "push",
+      "file": "push.webp",
+      "source": "push-01.png",
+      "source_sha256": "265044e5fd321192bc3d331c845f4e279728341cbbd2bdc96a86754cbed92417",
+      "source_crop": [
+        307,
+        128,
+        1137,
+        958
+      ],
+      "size": [
+        60,
+        60
+      ],
+      "mask": "circle",
+      "anchors": {
+        "centre": [
+          0.5,
+          0.5
+        ]
+      },
+      "review_crops": [],
+      "decoded_bytes_argb": 14400,
+      "encoding": "lossless",
+      "alpha_bbox": [
+        1,
+        1,
+        59,
+        59
+      ],
+      "sha256": "853eeccaf859fd126afa1ebb713fc0f3ea0700f9719214d093109112652ecbdf"
+    },
+    {
+      "name": "screw_top_left",
+      "file": "screw_top_left.webp",
+      "source": "cabinet-03.png",
+      "source_sha256": "2b544673cd0ca15a3eb7ff6b4040761db405e7ee6151fadd38ebf4a661d62298",
+      "source_crop": [
+        111,
+        57,
+        167,
+        113
+      ],
+      "size": [
+        48,
+        48
+      ],
+      "mask": "circle",
+      "anchors": {
+        "centre": [
+          0.5,
+          0.5
+        ]
+      },
+      "review_crops": [],
+      "decoded_bytes_argb": 9216,
+      "sprite_polish": {
+        "midtone": -8,
+        "warmth": [
+          4,
+          1,
+          -2
+        ],
+        "sharpen": 0.6
+      },
+      "encoding": "lossless",
+      "alpha_bbox": [
+        4,
+        4,
+        44,
+        44
+      ],
+      "sha256": "0a75c66c4b95f48c7f8ee6a4ce603a6e8aa521107ff8a01fd750c4ed12e7da32"
+    },
+    {
+      "name": "screw_top_right",
+      "file": "screw_top_right.webp",
+      "source": "cabinet-03.png",
+      "source_sha256": "2b544673cd0ca15a3eb7ff6b4040761db405e7ee6151fadd38ebf4a661d62298",
+      "source_crop": [
+        1505,
+        57,
+        1561,
+        113
+      ],
+      "size": [
+        48,
+        48
+      ],
+      "mask": "circle",
+      "anchors": {
+        "centre": [
+          0.5,
+          0.5
+        ]
+      },
+      "review_crops": [],
+      "decoded_bytes_argb": 9216,
+      "sprite_polish": {
+        "midtone": -8,
+        "warmth": [
+          4,
+          1,
+          -2
+        ],
+        "sharpen": 0.6
+      },
+      "encoding": "lossless",
+      "alpha_bbox": [
+        4,
+        4,
+        44,
+        44
+      ],
+      "sha256": "5489a81e7db3ba19052ef2c53bdf19172a5457b2790b4a217c33103e8ff21fbd"
+    },
+    {
+      "name": "screw_bottom_left",
+      "file": "screw_bottom_left.webp",
+      "source": "cabinet-03.png",
+      "source_sha256": "2b544673cd0ca15a3eb7ff6b4040761db405e7ee6151fadd38ebf4a661d62298",
+      "source_crop": [
+        111,
+        820,
+        167,
+        876
+      ],
+      "size": [
+        48,
+        48
+      ],
+      "mask": "circle",
+      "anchors": {
+        "centre": [
+          0.5,
+          0.5
+        ]
+      },
+      "review_crops": [],
+      "decoded_bytes_argb": 9216,
+      "sprite_polish": {
+        "midtone": -8,
+        "warmth": [
+          4,
+          1,
+          -2
+        ],
+        "sharpen": 0.6
+      },
+      "encoding": "lossless",
+      "alpha_bbox": [
+        4,
+        4,
+        44,
+        44
+      ],
+      "sha256": "0964c557aabd8ba8386b199efdfd0ab807a4990cf5b5d21e40888321b5340a19"
+    },
+    {
+      "name": "screw_bottom_right",
+      "file": "screw_bottom_right.webp",
+      "source": "cabinet-03.png",
+      "source_sha256": "2b544673cd0ca15a3eb7ff6b4040761db405e7ee6151fadd38ebf4a661d62298",
+      "source_crop": [
+        1504,
+        820,
+        1560,
+        876
+      ],
+      "size": [
+        48,
+        48
+      ],
+      "mask": "circle",
+      "anchors": {
+        "centre": [
+          0.5,
+          0.5
+        ]
+      },
+      "review_crops": [],
+      "decoded_bytes_argb": 9216,
+      "sprite_polish": {
+        "midtone": -8,
+        "warmth": [
+          4,
+          1,
+          -2
+        ],
+        "sharpen": 0.6
+      },
+      "encoding": "lossless",
+      "alpha_bbox": [
+        4,
+        4,
+        44,
+        44
+      ],
+      "sha256": "7558118f859214c91debe2aa8cb54b91fc5e263723040a6c4476c786e3e88f40"
+    }
+  ],
+  "decoded_argb_upper_bound": {
+    "faceplate": 8294400,
+    "sprites": 617632
+  },
+  "pillow_webp_version": "1.6.0",
+  "review_status": "ui v3 phase 2, strictly concentric top-down knob-03 with approved cabinet and switches",
+  "part_recipes": [
+    {
+      "file": "parts.json",
+      "sha256": "ec2c1002e6bdf13ff3a71965b82daeed84a5a97bd5fbe261d049920bae4c9ef7"
+    },
+    {
+      "file": "screw_parts.json",
+      "sha256": "f4cf3f3aeeddf32642982050e683d7f357a6185aa7b59a868cae6b7f72d7ad3d"
+    }
+  ]
+}
