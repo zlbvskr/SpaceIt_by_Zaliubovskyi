@@ -100,7 +100,7 @@ class MonitorStreamTap
 
         const auto pub = published.load(std::memory_order_relaxed);
         const auto con = consumed.load(std::memory_order_acquire);
-        const auto freeSlots = capacity - (pub - con);
+        const auto freeSlots = capacity - static_cast<std::size_t>(pub - con);
         if (freeSlots == 0)
             return 0;
 
@@ -170,7 +170,7 @@ class MonitorStreamTap
 
         const auto con = consumed.load(std::memory_order_relaxed);
         const auto pub = published.load(std::memory_order_acquire);
-        const auto available = pub - con;
+        const auto available = static_cast<std::size_t>(pub - con);
         const auto count = std::min(available, destination.size());
         for (std::size_t i = 0; i < count; ++i)
             destination[i] = (*frames)[(con + i) & mask];
